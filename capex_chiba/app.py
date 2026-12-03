@@ -55,6 +55,8 @@ def load_project(path: str, mtime: float):
     cfg = {"project": txt(cf["B4"].value), "report": report, "factor": num(cf["B9"].value, 1),
            "start": int(num(cf["B10"].value, 2027)), "period": int(num(cf["B11"].value, 5)),
            "limit": num(cf["B12"].value), "horizon": max(1, min(10, int(num(cf["B13"].value, 10))))}
+    cfg["local"] = txt(cf["B7"].value).upper() or report
+    cfg["localRate"] = rates[report] / rates.get(cfg["local"], rates[report])
     problems = []
     bk = wb["Baskets"]
     baskets = []
