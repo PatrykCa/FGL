@@ -325,8 +325,8 @@ function update() {
     return '<button type="button" class="' + cls + '" data-th="' + q + '" title="' + esc(r + ((DATA.renderShows || [])[q] ? ": " + DATA.renderShows[q] : "")) + '">' + (DATA.images[r] ? '<img src="' + DATA.images[r] + '" alt="">' : '<span class="noimg"></span>') + '<span>' + esc(short(r)) + ' · ' + (yearOf(q) || "–") + '</span></button>';
   }).join("");
   const inPer = i < P && !S.all, cumNow = inPer ? m.cum[i] : m.within, bad = cumNow > LIM;
-  $("spend").innerHTML = '<div class="fig"><span class="small muted">' + (S.all ? "Whole plan" : "Spend in " + y) + ', incl. ×' + contingency '</span><b>' + M(S.all ? m.cum[H - 1] : m.sp[i]) + '</b></div>' +
-    '<div class="fig"><span class="small muted">Cumulative, incl. ×' + contingency '</span><b>' + M(m.cum[i]) + '</b></div>' +
+  $("spend").innerHTML = '<div class="fig"><span class="small muted">' + (S.all ? "Whole plan" : "Spend in " + y) + ', incl. ×' + contingency</span><b>' + M(S.all ? m.cum[H - 1] : m.sp[i]) + '</b></div>' +
+    '<div class="fig"><span class="small muted">Cumulative, incl. ×' + contingency</span><b>' + M(m.cum[i]) + '</b></div>' +
     '<div class="fig" style="gap:6px"><span class="small" style="font-weight:500;color:' + (bad ? "var(--bad)" : "var(--good)") + '">' + (inPer ? (bad ? "Over the limit by " + M(cumNow - LIM) : "Headroom " + M(LIM - cumNow)) : (bad ? "Budget period over by " + M(cumNow - LIM) : "Budget period closes with " + M(LIM - cumNow) + " left")) +
     '</span><span class="lim"><span style="width:' + Math.min(100, LIM ? cumNow / LIM * 100 : 100).toFixed(1) + '%;background:' + (bad ? "var(--bad)" : "var(--accent)") + '"></span></span><span class="small muted">' + Y0 + '–' + pend + ' vs ' + M(LIM) + ' limit</span></div>';
   $("changes").innerHTML = ch.length ? ch.map(c => '<div><span>' + esc(c[0]) + '</span><span class="mono small" style="text-align:right">' + esc(c[1]) + '</span></div>').join("") +
@@ -337,7 +337,7 @@ function update() {
   $("planTitle").textContent = "Investment plan " + Y0 + " – " + YN;
   $("planNote").textContent = "◀ ▶ move a basket by one year · − + shorten or lengthen · click a year to show the plant at its end";
   const mx = Math.max(...m.sp, 1);
-  let h = '<div class="g" style="--n:' + H + '"><div class="hcell cell" style="grid-column:1"><span class="small muted">Basket, cost incl. ×' + contingency ', status end of ' + y + '</span></div>';
+  let h = '<div class="g" style="--n:' + H + '"><div class="hcell cell" style="grid-column:1"><span class="small muted">Basket, cost incl. ×' + contingency, status end of ' + y + '</span></div>';
   YEARS.forEach((yy, k) => {
     const per = k < P, cls = ["yr", "cell", k === 0 ? "first" : "", per ? "per" : "", (S.all || k < S.sel) ? "past" : "", (!S.all && k === S.sel) ? "on" : "", per && m.cum[k] > LIM ? "over" : ""].join(" ");
     h += '<button type="button" class="' + cls + '" style="grid-column:' + (k + 2) + '" data-y="' + k + '" aria-pressed="' + (!S.all && k === S.sel) + '" title="' + (per ? Math.round(m.cum[k] / LIM * 100) + "% of the limit used by the end of " + yy : "After the budget period") + '"><span class="y">' + yy +
