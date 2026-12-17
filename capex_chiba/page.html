@@ -289,7 +289,7 @@ function update() {
   /* scope table */
   const allOpen = DATA.baskets.every(b => S.open[b.name]);
   $("expand").textContent = allOpen ? "Hide all lines" : "Show all lines";
-  $("tblNote").textContent = "Costs incl. contingency;
+  $("tblNote").textContent = "Costs incl. contingency";
   let t = '<div class="tr2 head"><span></span><span class="id">ID</span><span>Scope</span><span class="r">Qty</span><span class="u">Unit</span><span class="r pr">Unit price, ' + C.report + '</span><span class="r">Total, ' + C.local + '</span><span class="r">Total, ' + C.report + '</span></div>';
   DATA.baskets.forEach((b, bi) => {
     const v = S.B[b.name], open = !!S.open[b.name], st = status(b, y);
