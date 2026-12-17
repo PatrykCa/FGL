@@ -283,7 +283,7 @@ function update() {
   $("kpis").innerHTML =
     '<div class="kpi"><span class="small muted">Budget period ' + Y0 + '–' + pend + ', incl. contingency</span><b>' + M(m.within) + '</b><span class="small muted">of ' + M(LIM) + ' limit</span></div>' +
     '<div class="kpi"><span class="small muted">' + (over ? "Over the limit by" : "Headroom in the budget period") + '</span><b style="color:' + (over ? "var(--bad)" : "var(--good)") + '">' + M(Math.abs(LIM - m.within)) + '</b><span class="small muted">base plan: ' + M(BASECFG.limit - mb.within) + ' headroom</span></div>' +
-    '<div class="kpi"><span class="small muted">Whole plan, incl. ×' + C.factor + '</span><b>' + M(m.total) + '</b><span class="small muted">' + M(m.after) + ' after ' + pend + (m.outside > 1 ? ', ' + M(m.outside) + ' after ' + YN : '') + '</span></div>' +
+    '<div class="kpi"><span class="small muted">Whole plan, incl. contingency</span><b>' + M(m.total) + '</b><span class="small muted">' + M(m.after) + ' after ' + pend + (m.outside > 1 ? ', ' + M(m.outside) + ' after ' + YN : '') + '</span></div>' +
     '<div class="kpi"><span class="small muted">Changes vs base plan</span><b>' + ch.length + '</b><span class="small muted">' + (ch.length ? "click Changes vs base plan under the plant view" : "the plan is as in the budget file") + '</span></div>';
 
   /* scope table */
